@@ -344,3 +344,5 @@ Read the [licensing overview](https://fleetbase.io/licensing) to see which licen
 ---
 
 **Copyright © 2026 Fleetbase Pte. Ltd.** All rights reserved.
+
+Atlas Logistics — plataforma SaaS logística multi-tenant.
