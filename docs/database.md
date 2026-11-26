@@ -8,7 +8,7 @@ A migration `logistics_foundation` foi aplicada pelo MCP Supabase e registrada c
 
 A migration complementar `logistics_foreign_key_indexes` foi aplicada e registrada como `20261126193830`. Ela cobre as foreign keys usadas nos relacionamentos organizacionais e operacionais sem remover ou alterar dados da migration inicial.
 
-Todas as tabelas privadas estão com RLS habilitado. As políticas estão separadas por SELECT, INSERT, UPDATE e DELETE. O contexto de organização depende da sessão autenticada e do claim `active_organization_id`; não existe fallback que aceite um `organization_id` arbitrário enviado pelo cliente. Auditoria e uso de IA não podem ser excluídos por usuários comuns. A função legada pública `rls_auto_enable()` teve sua execução revogada para `public`, `anon` e `authenticated`.
+Todas as tabelas privadas estão com RLS habilitado. As políticas estão separadas por SELECT, INSERT, UPDATE e DELETE. O contexto de organização usa o claim confiável `active_organization_id`; para o caso inicial, a função deriva a organização somente quando existe exatamente uma associação ativa, nunca a partir de um `organization_id` arbitrário enviado pelo cliente. O bootstrap autenticado usa apenas `public.create_organization`, um wrapper estreito que delega à implementação `SECURITY DEFINER` em `app`. Auditoria e uso de IA não podem ser excluídos por usuários comuns. A função legada pública `rls_auto_enable()` teve sua execução revogada para `public`, `anon` e `authenticated`.
 
 ## Tipos e migrations locais
 
@@ -20,4 +20,4 @@ O advisor de segurança pós-migration retornou zero lints. Depois da migration 
 
 ## Testes obrigatórios
 
-As invariantes estáticas estão em `supabase/tests/rls_invariants.sql`; os cenários HTTP com dois JWTs estão descritos em `supabase/tests/rls_isolation_cases.md`. Antes de produção, cobrir com usuários de duas organizações: leitura cruzada, alteração de `organization_id`, UPDATE/DELETE cruzado, acesso sem sessão, acesso indireto por `orders -> deliveries -> stops`, Storage por prefixo da organização, API keys revogadas e auditoria append-only. O bootstrap inicial de organização e proprietário deve ocorrer no backend com credencial administrativa, nunca por uma política pública.
+As invariantes estáticas estão em `supabase/tests/rls_invariants.sql`; os cenários HTTP com dois JWTs estão descritos em `supabase/tests/rls_isolation_cases.md`. Antes de produção, cobrir com usuários de duas organizações: leitura cruzada, alteração de `organization_id`, UPDATE/DELETE cruzado, acesso sem sessão, acesso indireto por `orders -> deliveries -> stops`, Storage por prefixo da organização, API keys revogadas e auditoria append-only. O bootstrap autenticado usa o RPC estreito `public.create_organization`, sem abrir uma policy de inserção irrestrita e sem colocar service role no frontend.

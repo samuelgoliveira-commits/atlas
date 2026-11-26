@@ -1620,7 +1620,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_organization: {
+        Args: { organization_name: string; organization_slug: string }
+        Returns: {
+          created_at: string
+          id: string
+          name: string
+          settings: Json
+          slug: string
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "organizations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       [_ in never]: never
@@ -1753,4 +1770,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

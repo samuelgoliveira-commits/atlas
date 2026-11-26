@@ -8,9 +8,9 @@ A Netlify hospeda o frontend e não deve receber credenciais administrativas, wo
 
 ## Backend Supabase Atlas
 
-O Supabase Atlas (`enszrhlssimcwqwcbxsg`, região `us-east-1`) é a camada principal de dados logísticos: PostgreSQL, RLS multi-tenant, autenticação e Storage conforme os módulos efetivamente habilitados. O navegador pode receber somente a URL pública do projeto e a chave publishable/anon, quando o console passar a consumir diretamente o Supabase. Toda operação privilegiada, bootstrap de organizações, webhooks, jobs e IA deve ocorrer em backend confiável usando `SUPABASE_SERVICE_ROLE_KEY` fora do bundle frontend.
+O Supabase Atlas (`enszrhlssimcwqwcbxsg`, região `us-east-1`) é a camada principal de dados logísticos: PostgreSQL, RLS multi-tenant, autenticação e Storage conforme os módulos efetivamente habilitados. O console agora usa Auth/PostgREST diretamente quando `SUPABASE_ENABLED` está ativo, recebendo somente a URL pública e a chave publishable/anon. O bootstrap inicial usa o RPC autenticado `public.create_organization`, enquanto webhooks, jobs e IA privilegiados continuam em backend confiável com `SUPABASE_SERVICE_ROLE_KEY` fora do bundle frontend.
 
-A migration `logistics_foundation` e a migration `logistics_foreign_key_indexes` já foram aplicadas no Atlas. Antes da produção, ainda é necessário executar os cenários HTTP com dois JWTs, validar autenticação e confirmar que cada chamada deriva o `organization_id` do contexto da sessão; o cliente nunca pode impor arbitrariamente a organização ativa.
+A migration `logistics_foundation`, a migration `logistics_foreign_key_indexes` e as migrations de compatibilidade com Supabase Auth/bootstrap já foram aplicadas no Atlas. Antes da produção, ainda é necessário executar os cenários HTTP com dois JWTs, validar autenticação e confirmar que cada chamada deriva o `organization_id` do contexto da sessão; o cliente nunca pode impor arbitrariamente a organização ativa.
 
 ## Componentes que não são serverless
 

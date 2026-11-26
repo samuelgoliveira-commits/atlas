@@ -33,6 +33,12 @@ module.exports = function (environment) {
             namespace: getenv('API_NAMESPACE', 'int/v1'),
         },
 
+        SUPABASE: {
+            enabled: toBoolean(getenv('SUPABASE_ENABLED', false)),
+            url: getenv('SUPABASE_URL'),
+            publishableKey: getenv('SUPABASE_PUBLISHABLE_KEY', getenv('SUPABASE_ANON_KEY')),
+        },
+
         osrm: {
             host: getenv('OSRM_HOST', 'https://router.project-osrm.org'),
             servers: {},

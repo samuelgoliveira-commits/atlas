@@ -15,6 +15,7 @@ export default class OnboardingFormComponent extends Component {
     @service notifications;
     @service urlSearchParams;
     @service oauth;
+    @service supabase;
     @tracked name;
     @tracked email;
     @tracked phone;
@@ -159,6 +160,30 @@ export default class OnboardingFormComponent extends Component {
         }
 
         try {
+            if (this.supabase.enabled) {
+                const signup = yield this.supabase.signUp(input.email, input.password, {
+                    full_name: input.name,
+                    phone: input.phone,
+                });
+
+                if (!signup.session) {
+                    this.notifications.success('Conta criada. Verifique seu e-mail para continuar.');
+                    return;
+                }
+
+                yield this.session.authenticate('authenticator:supabase', { identity: input.email, password: input.password });
+                const slug = input.organization_name
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 80);
+                yield this.supabase.createOrganization(input.organization_name, slug || `org-${Date.now()}`);
+                yield this.router.transitionTo('console');
+                return this.notifications.success('Conta e organização criadas.');
+            }
+
             const { status, skipVerification, token, session } = yield this.fetch.post('onboard/create-account', input);
             if (status !== 'success') {
                 this.notifications.error('Onboard failed');

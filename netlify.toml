@@ -6,6 +6,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NODE_ENV = "production"
+  DISABLE_RUNTIME_CONFIG = "false"
 
 [context.deploy-preview]
   command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"

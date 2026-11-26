@@ -9,6 +9,10 @@ import { debug } from '@ember/debug';
 const RUNTIME_CONFIG_MAP = {
     API_HOST: 'API.host',
     API_NAMESPACE: 'API.namespace',
+    SUPABASE_ENABLED: 'SUPABASE.enabled',
+    SUPABASE_URL: 'SUPABASE.url',
+    SUPABASE_PUBLISHABLE_KEY: 'SUPABASE.publishableKey',
+    SUPABASE_ANON_KEY: 'SUPABASE.publishableKey',
     SOCKETCLUSTER_PATH: 'socket.path',
     SOCKETCLUSTER_HOST: 'socket.hostname',
     SOCKETCLUSTER_SECURE: 'socket.secure',
@@ -37,6 +41,7 @@ function coerceValue(key, value) {
             return parseInt(value, 10);
 
         case 'SOCKETCLUSTER_SECURE':
+        case 'SUPABASE_ENABLED':
             return toBoolean(value);
 
         case 'EXTENSIONS':

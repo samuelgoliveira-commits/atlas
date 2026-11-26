@@ -13,6 +13,7 @@ export default class AuthLoginController extends Controller {
     @service intl;
     @service fetch;
     @service oauth;
+    @service supabase;
 
     /**
      * Whether or not to remember the users session
@@ -104,6 +105,19 @@ export default class AuthLoginController extends Controller {
         this.set('isLoading', true);
         // set where to redirect on login
         this.setRedirect();
+
+        if (this.supabase.enabled) {
+            try {
+                await this.session.authenticate('authenticator:supabase', { identity, password }, rememberMe);
+            } catch (error) {
+                return this.handleLoginError(error, identity);
+            }
+
+            if (this.session.isAuthenticated) {
+                this.success();
+            }
+            return;
+        }
 
         // Submit the password first. The server only starts a two-factor session once the
         // password checks out, so the emailed/SMS code can never stand in for it.
