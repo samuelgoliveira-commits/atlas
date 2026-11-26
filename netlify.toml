@@ -1,0 +1,20 @@
+[build]
+  base = "console"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NODE_ENV = "production"
+
+[context.deploy-preview]
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+
+[context.branch-deploy]
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false

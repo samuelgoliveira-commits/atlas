@@ -8,16 +8,16 @@ Evoluir o Fleetbase modificado em uma plataforma SaaS de logística, preservando
 
 - O projeto contém `api/` Laravel 12, `console/` Ember 5, `socket/`, CI/CD e submódulos de extensões.
 - O pacote `packages/storefront` aparece como submódulo e há referências Storefront em CI, release, documentação, ERD e `console/app/extensions/ledger.js`.
-- O projeto Supabase `Atlas` (`enszrhlssimcwqwcbxsg`) está `ACTIVE_HEALTHY`, sem tabelas ou migrations aplicadas; não há dados para migrar.
-- O Vercel não possui equipe/projeto Git vinculado nesta conexão. Portanto, não será criado deploy ou projeto Vercel sem um repositório remoto/destino confirmado.
-- O Laravel, sockets e workers persistentes não serão forçados para Vercel. O frontend pode ser publicado na Vercel quando houver repositório conectado; API, sockets e workers devem continuar em serviço compatível com processos persistentes.
+- O projeto Supabase `Atlas` (`enszrhlssimcwqwcbxsg`) está `ACTIVE_HEALTHY` e contém a fundação logística multi-tenant aplicada; não há dados existentes a migrar.
+- A publicação escolhida é Netlify, com o site `atlas-al20` e o repositório GitHub `samuelgoliveira-commits/atlas`; o console usa `console/` como diretório-base e build Ember estático.
+- O Supabase Atlas é o backend de dados logísticos alvo. Laravel, sockets e workers persistentes permanecem no repositório durante a migração incremental e não são convertidos em funções Netlify sem compatibilidade comprovada.
 
 ## Arquitetura alvo
 
-1. **Console Ember**: experiência operacional responsiva, português brasileiro e inglês, tema claro/escuro, componentes reutilizáveis, mapas, tabelas e dashboards. Comunicação por API; nenhuma chave privada no navegador.
+1. **Console Ember na Netlify**: experiência operacional responsiva, português brasileiro e inglês, tema claro/escuro, componentes reutilizáveis, mapas, tabelas e dashboards. Comunicação por Supabase/backend aprovado; nenhuma chave privada no navegador.
 2. **API Laravel**: reaproveitar os contratos e engines Fleetbase existentes, com validação de entrada, autorização no backend, respostas padronizadas, rate limiting, logs seguros e contexto de organização derivado da sessão.
 3. **Supabase PostgreSQL/Auth/Storage**: esquema multi-tenant versionado, RLS em tabelas privadas, constraints, índices, auditoria e storage separado por organização. O `service_role` fica somente em processos de backend/worker.
-4. **Tempo real e assíncrono**: manter `socket/`, filas e workers fora da Vercel quando forem persistentes. Eventos de tracking e notificações devem ser idempotentes.
+4. **Tempo real e assíncrono**: manter `socket/`, filas e workers em runtime persistente separado da Netlify até a migração validada. Eventos de tracking e notificações devem ser idempotentes.
 5. **IA**: requests e consumo persistidos por organização, com execução server-side e limites por tenant; nunca expor credenciais de provedor no console.
 
 ## Fases de implementação
@@ -50,8 +50,8 @@ Evoluir o Fleetbase modificado em uma plataforma SaaS de logística, preservando
 
 ### Fase 5 — Deploy e operação
 
-- Conectar o console a um repositório remoto e só então criar/reutilizar projeto Vercel.
-- Publicar frontend estático na Vercel; manter Laravel/socket/workers em runtime compatível e documentar endpoints.
+- Conectar o console ao repositório GitHub e reutilizar o site Netlify `atlas-al20`, com build a partir de `console/`.
+- Publicar frontend estático na Netlify; usar Supabase Atlas como backend logístico e manter Laravel/socket/workers em runtime persistente durante a migração dos contratos.
 - Configurar observabilidade, backups, rotação de chaves, limites de API e runbooks.
 
 ## Modelo de dados e segurança

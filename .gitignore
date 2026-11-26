@@ -6,6 +6,7 @@ __pycache__/
 .env.backup
 *.secrets.env
 secrets.env
+.netlify/
 .phpunit.result.cache
 .pnpm-store
 .tool-versions

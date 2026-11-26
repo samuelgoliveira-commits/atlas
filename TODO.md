@@ -27,6 +27,6 @@
 
 ## Deploy e operação
 
-- [ ] Documentar a separação entre frontend Vercel e API Laravel/socket/workers persistentes fora da Vercel quando incompatíveis com funções serverless.
-- [ ] Só criar ou reutilizar projeto Vercel após existir repositório remoto e destino confirmado; configurar variáveis apenas por ambiente e nunca incluir credenciais reais no código.
+- [x] Documentar a separação entre frontend Netlify, backend Supabase Atlas e os componentes Laravel/socket/workers persistentes que permanecem fora da Netlify durante a migração.
+- [ ] Confirmar o vínculo Git contínuo do site Netlify `atlas-al20` ao repositório `samuelgoliveira-commits/atlas`, executar o primeiro build de produção e configurar variáveis apenas por ambiente, sem credenciais reais no código.
 - [ ] Documentar migrations, geração de tipos TypeScript, seeds de desenvolvimento, limpeza somente em desenvolvimento, backups, observabilidade, rotação de chaves e runbooks.
