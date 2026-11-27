@@ -23,12 +23,9 @@ export default class AuthLoginRoute extends Route {
      */
     async beforeModel(transition) {
         // Supabase owns authentication in the public deployment. Do not wait
-        // for the legacy Laravel onboarding endpoint before rendering the
-        // email/password form.
+        // for the legacy Laravel onboarding endpoint or render the old form.
         if (this.supabase.enabled) {
-            this.session.prohibitAuthentication('console');
-            this.oauth.loadProviders();
-            return;
+            return this.router.transitionTo('console');
         }
 
         const { notConfigured, shouldOnboard, transition: installTransition } = await this.installation.checkOnboarding();

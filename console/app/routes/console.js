@@ -12,6 +12,7 @@ export default class ConsoleRoute extends Route {
     @service currentUser;
     @service intl;
     @service oauthAuthorization;
+    @service supabase;
 
     /**
      * Require authentication to access all `console` routes.
@@ -21,8 +22,6 @@ export default class ConsoleRoute extends Route {
      * @memberof ConsoleRoute
      */
     async beforeModel(transition) {
-        await this.session.requireAuthentication(transition, 'auth.login');
-
         this.hookService.execute('console:before-model', this.session, this.router, transition);
 
         if (this.session.isAuthenticated) {
@@ -64,6 +63,13 @@ export default class ConsoleRoute extends Route {
      * @memberof ConsoleRoute
      */
     model() {
+        if (this.supabase.enabled) {
+            return {
+                name: 'Atlas',
+                logo_url: '/images/fleetbase-logo-svg.svg',
+            };
+        }
+
         return this.store.findRecord('brand', 1);
     }
 }
