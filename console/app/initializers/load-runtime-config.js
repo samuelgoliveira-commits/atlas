@@ -16,18 +16,17 @@ export function initialize(application) {
     const startTime = performance.now();
     debug('[Runtime Config] Loading runtime configuration...');
 
-    // Defer readiness until config is loaded
-    application.deferReadiness();
+    // The public shell already has safe build-time defaults and can boot while
+    // the optional runtime JSON is fetched. Do not defer Ember readiness here:
+    // a slow/unavailable config request must not leave the login screen stuck
+    // on the static boot loader.
     (async () => {
         try {
             await loadRuntimeConfig();
             const endTime = performance.now();
             debug(`[Runtime Config] Runtime config loaded in ${(endTime - startTime).toFixed(2)}ms`);
-            application.advanceReadiness();
         } catch (error) {
             console.error('[Runtime Config] Failed to load runtime config:', error);
-            // Still advance readiness to prevent hanging
-            application.advanceReadiness();
         }
     })();
 }
