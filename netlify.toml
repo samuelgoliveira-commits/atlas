@@ -1,6 +1,6 @@
 [build]
   base = "console"
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build --environment production"
   publish = "dist"
 
 [build.environment]
@@ -9,10 +9,10 @@
   DISABLE_RUNTIME_CONFIG = "false"
 
 [context.deploy-preview]
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build --environment production"
 
 [context.branch-deploy]
-  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build"
+  command = "corepack enable && pnpm install --frozen-lockfile && pnpm build --environment production"
 
 [[redirects]]
   from = "/*"
