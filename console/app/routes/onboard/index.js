@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 export default class OnboardIndexRoute extends Route {
     @service store;
     @service oauth;
+    @service supabase;
     @service('onboarding-orchestrator') orchestrator;
 
     queryParams = {
@@ -22,6 +23,12 @@ export default class OnboardIndexRoute extends Route {
     }
 
     model() {
+        // The Supabase signup form does not depend on the legacy Laravel brand
+        // endpoint. Avoid blocking the public registration route on that API.
+        if (this.supabase.enabled) {
+            return null;
+        }
+
         return this.store.findRecord('brand', 1);
     }
 }
