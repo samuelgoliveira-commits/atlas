@@ -75,7 +75,14 @@ export default class ApplicationRoute extends Route {
      */
     async beforeModel(transition) {
         await this.session.setup();
-        await this.extensionManager.waitForBoot();
+
+        // An optional/legacy extension must not prevent the public login shell from
+        // rendering forever. The extension manager continues its boot in the
+        // background; the timeout only releases the application route transition.
+        await Promise.race([
+            this.extensionManager.waitForBoot(),
+            new Promise((resolve) => setTimeout(resolve, 5000)),
+        ]);
 
         this.hookService.execute('application:before-model', this.session, this.router, transition);
 
