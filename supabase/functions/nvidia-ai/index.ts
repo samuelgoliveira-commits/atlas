@@ -90,9 +90,9 @@ Deno.serve(async (req) => {
     : "nvidia_chat";
   const model = typeof body.model === "string" && body.model.trim().length > 0
     ? body.model.trim().slice(0, 160)
-    : (Deno.env.get("NVIDIA_MODEL") ?? "nvidia/llama-3.1-70b-instruct");
-  const temperature = typeof body.temperature === "number" ? Math.min(1, Math.max(0, body.temperature)) : 0.2;
-  const maxTokens = typeof body.max_tokens === "number" ? Math.min(4096, Math.max(1, Math.floor(body.max_tokens))) : 1024;
+    : (Deno.env.get("NVIDIA_MODEL") ?? "deepseek-ai/deepseek-v4-flash");
+  const temperature = typeof body.temperature === "number" ? Math.min(1, Math.max(0, body.temperature)) : 1;
+  const maxTokens = typeof body.max_tokens === "number" ? Math.min(16384, Math.max(1, Math.floor(body.max_tokens))) : 16384;
 
   const input = { messages, model, temperature, max_tokens: maxTokens };
   const { data: requestRow, error: requestInsertError } = await admin
@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
         Accept: "application/json",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, stream: false }),
+      body: JSON.stringify({ model, messages, temperature, top_p: 0.95, max_tokens: maxTokens, reasoning_effort: "high", seed: null, stream: false }),
     });
 
     const providerBody = await response.json().catch(() => ({}));
