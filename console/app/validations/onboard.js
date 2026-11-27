@@ -4,6 +4,7 @@ import { validatePresence, validateLength, validateConfirmation, validateFormat 
 const base = {
     name: [validatePresence(true)],
     email: [validatePresence(true), validateFormat({ type: 'email' })],
+    phone: [validatePresence(true)],
     organization_name: [validatePresence(true)],
 };
 
