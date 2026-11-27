@@ -74,7 +74,12 @@ export default class ApplicationRoute extends Route {
      * @memberof ApplicationRoute
      */
     async beforeModel(transition) {
-        await this.session.setup();
+        // Session restoration may depend on the legacy Laravel API. It must not
+        // block the public Supabase login route when that API is unavailable.
+        await Promise.race([
+            this.session.setup(),
+            new Promise((resolve) => setTimeout(resolve, 5000)),
+        ]);
 
         // An optional/legacy extension must not prevent the public login shell from
         // rendering forever. The extension manager continues its boot in the
