@@ -73,6 +73,10 @@ export default class OnboardingFormComponent extends Component {
         this.hostedRouting = value;
     }
 
+    @action updatePhoneFromInput(event) {
+        this.phone = event?.target?.value ?? '';
+    }
+
     /**
      * The registration intent, when this signup started from a provider.
      *

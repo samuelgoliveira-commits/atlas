@@ -55,7 +55,7 @@
                     @disabled={{this.isEmailLocked}}
                 />
                 <InputGroup @name={{t "onboard.index.phone"}} @helpText={{t "onboard.index.phone-help-text"}}>
-                    <PhoneInput @onInput={{fn (mut this.phone)}} class="form-input input-lg w-full" />
+                    <PhoneInput @onInput={{fn (mut this.phone)}} {{on "input" this.updatePhoneFromInput}} class="form-input input-lg w-full" />
                 </InputGroup>
                 <InputGroup @name={{t "onboard.index.organization-name"}} @value={{this.organization_name}} @helpText={{t "onboard.index.organization-help-text"}} @inputClass="input-lg" />
                 {{#if this.hasOauthIntent}}
