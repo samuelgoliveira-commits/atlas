@@ -1,5 +1,5 @@
 {
-    "API_HOST": "http://localhost:8000",
+    "API_HOST": "https://enszrhlssimcwqwcbxsg.supabase.co",
     "SUPABASE_ENABLED": true,
     "SUPABASE_URL": "https://enszrhlssimcwqwcbxsg.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_b0d0XXvpZV5tPGIn55gKnQ_FqwhOKuc"
