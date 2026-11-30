@@ -5,6 +5,7 @@ export default class OnboardIndexRoute extends Route {
     @service store;
     @service oauth;
     @service supabase;
+    @service router;
     @service('onboarding-orchestrator') orchestrator;
 
     queryParams = {
@@ -14,6 +15,10 @@ export default class OnboardIndexRoute extends Route {
     };
 
     beforeModel() {
+        if (this.supabase.enabled) {
+            return this.router.transitionTo('auth.login');
+        }
+
         // Resume from previous session if data exists in localStorage
         this.orchestrator.start(null, { resume: true });
 
