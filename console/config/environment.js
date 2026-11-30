@@ -11,7 +11,7 @@ module.exports = function (environment) {
         modulePrefix: '@fleetbase/console',
         version,
         environment,
-        rootURL: '/',
+            rootURL: getenv('ROOT_URL', '/'),
         locationType: 'history',
         EmberENV: {
             EXTEND_PROTOTYPES: true,

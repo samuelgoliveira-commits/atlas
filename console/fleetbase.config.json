@@ -2,5 +2,5 @@
     "API_HOST": "https://enszrhlssimcwqwcbxsg.supabase.co",
     "SUPABASE_ENABLED": true,
     "SUPABASE_URL": "https://enszrhlssimcwqwcbxsg.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_b0d0XXvpZV5tPGIn55gKnQ_FqwhOKuc"
+    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuc3pyaGxzc2ltY3dxd2NieHNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzQ3MjAsImV4cCI6MjExMTIxMDcyMH0.fr2hTmH6vMnBV8rDBXoXkbYQBmEvYqKyZU_-El_hBd0"
 }

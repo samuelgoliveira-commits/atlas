@@ -43,7 +43,7 @@ export default class SupabaseService extends Service {
     async signInWithGoogle() {
         const { data, error } = await this.getClient().auth.signInWithOAuth({
             provider: 'google',
-            options: { redirectTo: `${window.location.origin}/` },
+            options: { redirectTo: new URL(config.rootURL || '/', window.location.origin).toString() },
         });
         if (error) throw error;
         return data;
