@@ -1,6 +1,7 @@
 import Service from '@ember/service';
 import config from '@fleetbase/console/config/environment';
 import { createClient } from '@supabase/supabase-js';
+import window from 'ember-window-mock';
 
 export default class SupabaseService extends Service {
     client = null;
@@ -35,6 +36,15 @@ export default class SupabaseService extends Service {
 
     async signInWithPassword(email, password) {
         const { data, error } = await this.getClient().auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        return data;
+    }
+
+    async signInWithGoogle() {
+        const { data, error } = await this.getClient().auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: `${window.location.origin}/` },
+        });
         if (error) throw error;
         return data;
     }

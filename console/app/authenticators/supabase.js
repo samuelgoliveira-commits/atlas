@@ -13,6 +13,10 @@ export default class SupabaseAuthenticator extends Base {
     }
 
     async authenticate(credentials = {}) {
+        if (credentials.session?.access_token) {
+            return this.sessionData(credentials.session);
+        }
+
         const { email, identity, password } = credentials;
         const data = await this.supabase.signInWithPassword(email ?? identity, password);
         if (!data?.session?.access_token) {

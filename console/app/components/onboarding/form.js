@@ -23,6 +23,7 @@ export default class OnboardingFormComponent extends Component {
     @tracked password;
     @tracked password_confirmation;
     @tracked error;
+    googleProvider = { id: 'google', label: 'Google', icon: 'google' };
 
     /**
      * Whether the API offers this signup a free Fleetbase Hosted Routing key: only
@@ -107,6 +108,18 @@ export default class OnboardingFormComponent extends Component {
 
         this.isStartingProvider = true;
         this.oauth.startAuthorization(provider.id, { intent: 'signup' });
+    }
+
+    @action async continueWithGoogle() {
+        if (this.isStartingProvider) return;
+
+        this.isStartingProvider = true;
+        try {
+            await this.supabase.signInWithGoogle();
+        } catch (error) {
+            this.isStartingProvider = false;
+            this.notifications.serverError(error);
+        }
     }
 
     /**

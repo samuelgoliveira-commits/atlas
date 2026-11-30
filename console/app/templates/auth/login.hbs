@@ -92,6 +92,15 @@
         />
         <Button @text={{t "auth.login.form.create-account-button"}} @icon="briefcase" @wrapperClass="btn-block" @disabled={{this.isLoading}} @onClick={{fn (transition-to "onboard")}} />
 
+        {{#if this.supabase.enabled}}
+            <Auth::OauthProviderButton
+                @provider={{this.googleProvider}}
+                @text="Continuar com Google"
+                @disabled={{this.isLoading}}
+                @onClick={{this.continueWithGoogle}}
+            />
+        {{/if}}
+
         {{!-- Provider buttons. Rendered only for providers the API reports as enabled,
               so an install with no OAuth configured sees the form exactly as before. --}}
         {{#if this.oauth.isEnabled}}

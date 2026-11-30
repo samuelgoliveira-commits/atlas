@@ -16,6 +16,7 @@ export default class ApplicationRoute extends Route {
     @service currentUser;
     @service router;
     @service installation;
+    @service supabase;
 
     /**
      * Handle the transition into the application.
@@ -80,6 +81,13 @@ export default class ApplicationRoute extends Route {
             this.session.setup(),
             new Promise((resolve) => setTimeout(resolve, 5000)),
         ]);
+
+        if (this.supabase.enabled && !this.session.isAuthenticated) {
+            const supabaseSession = await this.supabase.getSession().catch(() => null);
+            if (supabaseSession?.access_token) {
+                await this.session.authenticate('authenticator:supabase', { session: supabaseSession });
+            }
+        }
 
         // An optional/legacy extension must not prevent the public login shell from
         // rendering forever. The extension manager continues its boot in the

@@ -71,6 +71,8 @@ export default class AuthLoginController extends Controller {
      */
     @tracked failedAttempts = 0;
 
+    googleProvider = { id: 'google', label: 'Google', icon: 'google' };
+
     /**
      * Authentication token.
      *
@@ -205,6 +207,17 @@ export default class AuthLoginController extends Controller {
             intent: 'login',
             returnTo: shift && shift.startsWith('/') ? shift : null,
         });
+    }
+
+    @action async continueWithGoogle() {
+        if (this.isLoading) return;
+
+        this.isLoading = true;
+        try {
+            await this.supabase.signInWithGoogle();
+        } catch (error) {
+            this.failure(error);
+        }
     }
 
     /**
