@@ -50,7 +50,11 @@ jobs:
 
       - name: Prepare GitHub Pages fallback
         working-directory: console
-        run: cp dist/index.html dist/404.html
+        run: |
+          # Version every JS/CSS asset so browsers and the Pages CDN cannot
+          # keep serving a stale Ember bundle after a deployment.
+          sed -i -E "s#(assets/[^\"? ]+\.(js|css))#\1?v=${GITHUB_SHA}#g" dist/index.html
+          cp dist/index.html dist/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
