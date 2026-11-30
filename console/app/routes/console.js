@@ -22,8 +22,6 @@ export default class ConsoleRoute extends Route {
      * @memberof ConsoleRoute
      */
     async beforeModel(transition) {
-        await this.session.requireAuthentication(transition, 'auth.login');
-
         this.hookService.execute('console:before-model', this.session, this.router, transition);
 
         if (this.session.isAuthenticated) {

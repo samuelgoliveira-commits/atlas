@@ -16,7 +16,7 @@ export default class OnboardIndexRoute extends Route {
 
     beforeModel() {
         if (this.supabase.enabled) {
-            return this.router.transitionTo('auth.login');
+            return this.router.transitionTo('console');
         }
 
         // Resume from previous session if data exists in localStorage
