@@ -183,12 +183,21 @@ export default class OnboardingFormComponent extends Component {
                     phone: input.phone,
                 });
 
-                if (!signup.session) {
-                    this.notifications.success('Conta criada. Verifique seu e-mail para continuar.');
-                    return;
+                // With email confirmation disabled, Supabase normally returns a session
+                // immediately. If the address already exists, signUp may return no session
+                // without an error; authenticate with the submitted password so the user is
+                // not left stranded on the login screen.
+                let authSession = signup.session;
+                if (!authSession) {
+                    const signedIn = yield this.supabase.signInWithPassword(input.email, input.password);
+                    authSession = signedIn.session;
                 }
 
-                yield this.session.authenticate('authenticator:supabase', { identity: input.email, password: input.password });
+                if (!authSession) {
+                    throw new Error('Supabase did not return an authenticated session.');
+                }
+
+                yield this.session.authenticate('authenticator:supabase', { session: authSession });
                 const slug = input.organization_name
                     .toLowerCase()
                     .normalize('NFD')
